@@ -175,7 +175,9 @@ public final class GiftCardsLoom: LoomPageBackend {
     static func prepareGrid(_ modal: LoomScreenModal) {
         guard let view = modal.screen.loomView else { return }
         view.pacesHostedStartsWhileScrolling = true
+        #if os(macOS)
         view.prioritizesScrollFrames = true
+        #endif
     }
     public var layers: LoomHostedLayerFactory { layers(stillPolicy: .framesCount(2)) }
     var gridLayers: LoomHostedLayerFactory { layers(stillPolicy: .framesCount(1)) }

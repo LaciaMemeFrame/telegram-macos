@@ -918,6 +918,7 @@ def app_information(tree, build="Release", feed=None):
         "CFBundleShortVersionString": only(versions, "MARKETING_VERSION for the Telegram target", project),
         "CFBundleVersion": only([] if number is None else [str(number)], "CFBundleVersion", plist),
         "SOURCE": only(re.findall(r"^SOURCE[ \t]*=[ \t]*([^\s/]*)", configuration.read_text("utf-8"), re.M), "SOURCE", configuration),
+        "DataFolder": "Telegram Desktop Loom",
         **updates,
     }
 
